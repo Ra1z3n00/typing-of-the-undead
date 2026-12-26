@@ -1,0 +1,158 @@
+#ifndef LOCAL_HPP
+#define LOCAL_HPP
+
+#include <string>
+
+enum class LinguaTesto {
+    ITALIANO,
+    INGLESE
+};
+
+enum class TestoID {
+    // Menu principale
+    MENU_NUOVA_PARTITA,
+    MENU_DIFFICOLTA,
+    MENU_MODALITA,
+    MENU_ESTREMO,
+    MENU_CLASSIFICA,
+    MENU_SUONI,
+    MENU_LINGUA,
+    MENU_GUIDA,
+    MENU_DEBUG,
+    MENU_ESCI,
+
+    // Stati toggle
+    STATO_ATTIVO,
+    STATO_SPENTO,
+    STATO_ATTIVI,
+    STATO_DISATTIVATI,
+
+    // Descrizioni modalita
+    MODE_DESC_ARCADE,
+    MODE_DESC_SOPRAVVIVENZA,
+    MODE_DESC_PERFETTA,
+
+    // Schermata di caricamento
+    LOAD_TITOLO,
+    LOAD_MODALITA,
+    LOAD_DIFFICOLTA,
+    LOAD_ESTREMO,
+
+    // HUD di gioco
+    HUD_LIVELLO,
+    HUD_PUNTEGGIO,
+    HUD_VITE,
+    HUD_TEMPO,
+    HUD_MODE_ARCADE,
+    HUD_MODE_SOPRAVVIVENZA,
+    HUD_MODE_PERFETTA,
+    HUD_DIFFICOLTA_FACILE,
+    HUD_DIFFICOLTA_MEDIO,
+    HUD_DIFFICOLTA_DIFFICILE,
+    HUD_DIFFICOLTA_ESTREMO,
+    HUD_COMBO,
+    HUD_ERRORI,
+    HUD_COMPLETATE,
+    HUD_DISTANZA,
+    HUD_CONGELATO,
+    HUD_FREEZE,
+
+    // Badge parole speciali
+    BADGE_CONGELA,
+    BADGE_CURA,
+    BADGE_ORO,
+
+    // Consigli caricamento
+    HINT_1,
+    HINT_2,
+    HINT_3,
+    HINT_4,
+    HINT_5,
+    HINT_6,
+    HINT_7,
+
+    // Classifica
+    LB_TITOLO,
+    LB_VUOTA_1,
+    LB_VUOTA_2,
+    LB_COL_GIOCATORE,
+    LB_COL_PUNTI,
+    LB_COL_PREC,
+    LB_COL_LIV,
+    LB_COL_MODALITA,
+    LB_COL_DATA,
+    LB_ANONIMO,
+
+    // Guida
+    GUIDE_TITOLO,
+    GUIDE_SEC_OBIETTIVO,
+    GUIDE_OBJ_1,
+    GUIDE_OBJ_2,
+    GUIDE_OBJ_3,
+    GUIDE_SEC_MODALITA,
+    GUIDE_MOD_1,
+    GUIDE_MOD_2,
+    GUIDE_MOD_3,
+    GUIDE_MOD_4,
+    GUIDE_SEC_SPECIALI,
+    GUIDE_SPEC_1,
+    GUIDE_SPEC_2,
+    GUIDE_SPEC_3,
+    GUIDE_SEC_PUNTEGGIO,
+    GUIDE_SCR_1,
+    GUIDE_SCR_2,
+    GUIDE_SCR_3,
+    GUIDE_SCR_4,
+    GUIDE_SCR_5,
+    GUIDE_SCR_6,
+
+    // Game Over / Vittoria
+    GO_VITTORIA,
+    GO_GAME_OVER,
+    GO_DEBUG_TAG,
+    GO_STAT_PUNTEGGIO,
+    GO_STAT_LIVELLO,
+    GO_STAT_PAROLE,
+    GO_STAT_COMBO,
+    GO_STAT_VELOCITA,
+    GO_STAT_PRECISIONE,
+    GO_STAT_SOPRAVVIVENZA,
+    GO_NUOVO_RECORD,
+    GO_SALVATO_PREFIX,
+
+    // Pulsanti
+    BTN_INDIETRO,
+    BTN_SALVA_RECORD,
+    BTN_TORNA_MENU,
+
+    // Feedback e motivi fine partita (gioco.cpp)
+    GAME_FB_PERFETTA,
+    GAME_FB_FREEZE_TAG,
+    GAME_FB_CURA_TAG,
+    GAME_FB_ORO_TAG,
+    GAME_EV_FREEZE,
+    GAME_EV_CURA,
+    GAME_EV_ORO,
+    GAME_TIPO_FRASE,
+    GAME_TIPO_PAROLA,
+    GAME_FB_ERRATA_SUFFIX,
+    GAME_EV_NO_BONUS,
+    GAME_MOTIVO_VITTORIA_1,
+    GAME_MOTIVO_VITTORIA_2,
+    GAME_MOTIVO_TEMPO,
+    GAME_FB_MORSO,
+    GAME_EV_MORSO,
+    GAME_MOTIVO_VITE,
+    GAME_FB_ERRORE_PREFIX,
+    GAME_MOTIVO_PERFETTA,
+    GAME_FB_BACKSPACE,
+    GAME_MOTIVO_INTERROTTA
+};
+
+inline std::string nomeLingua(LinguaTesto l) {
+    return (l == LinguaTesto::ITALIANO) ? "ITALIANO" : "ENGLISH";
+}
+
+const char* translator(TestoID id, LinguaTesto lingua);
+
+#endif // LOCAL_HPP
